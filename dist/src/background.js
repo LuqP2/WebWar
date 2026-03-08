@@ -1,0 +1,1 @@
+const n=e=>{const r=chrome.runtime.lastError;r&&console.error(`${e}: ${r.message}`)};chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:!0},()=>{n("setPanelBehavior")});chrome.tabs.onUpdated.addListener((e,r,o)=>{o.url&&chrome.sidePanel.setOptions({tabId:e,path:"index.html",enabled:!0},()=>{n("setOptions")})});
